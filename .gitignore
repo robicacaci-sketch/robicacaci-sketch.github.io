@@ -1,0 +1,5 @@
+# Planning docs stay local-only — never published to the public Pages repo
+docs/
+
+.claude/
+.DS_Store

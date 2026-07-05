@@ -1,0 +1,18 @@
+# robicacaci.github.io
+
+Personal portfolio site for Roberto Cacaci. Plain HTML + CSS + a little JS — no build step. Edit the files, refresh the browser.
+
+## Editing content
+
+Everything visible lives in `index.html`. Placeholder slots are marked `[PLACEHOLDER: …]` — search for `PLACEHOLDER` to find anything unfinished. The site must never ship with a placeholder remaining.
+
+## Changing the look (two-line edits)
+
+Design tokens live at the top of `styles.css`:
+
+- **Accent color** — `--accent: #1b2a4a;` (deep navy). Alternative: muted gold `#B08D57`.
+- **Headline font** — `--font-heading: "Fraunces", Georgia, serif;`. For an all-sans look set it to the value of `--font-body`.
+
+## Publishing
+
+Pushed to `main` on `github.com/robicacaci/robicacaci.github.io`; GitHub Pages serves it at https://robicacaci.github.io. The `docs/` folder (planning notes) is gitignored on purpose — never commit or push it.
