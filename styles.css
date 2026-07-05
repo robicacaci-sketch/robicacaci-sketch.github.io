@@ -458,3 +458,20 @@ footer.contact {
   padding-top: var(--space-2);
   margin-bottom: 0;
 }
+
+/* ============================================================
+   Scroll reveals — JS adds .reveal only when motion is allowed,
+   so content is fully visible with JS disabled or reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  .reveal.revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
