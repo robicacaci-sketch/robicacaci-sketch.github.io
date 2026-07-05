@@ -267,3 +267,45 @@ footer.contact {
   font-size: var(--text-sm);
   font-weight: 600;
 }
+
+/* ============================================================
+   Story + credentials strip
+   ============================================================ */
+.story {
+  border-top: 1px solid var(--line);
+}
+
+.story-body p {
+  max-width: 42em;
+  margin-bottom: var(--space-3);
+}
+
+.credentials {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+}
+
+.credentials li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.credential-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.credential-value {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
