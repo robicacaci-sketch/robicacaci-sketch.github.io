@@ -416,6 +416,80 @@ footer.contact {
   }
 }
 
+/* Click-to-play video facade: an <a> that main.js upgrades to an inline
+   YouTube iframe; without JS it simply opens the video on YouTube */
+.video-embed {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #000;
+}
+
+.video-embed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 88%, transparent);
+  display: grid;
+  place-items: center;
+}
+
+.video-play::before {
+  content: "";
+  border-style: solid;
+  border-width: 0.55rem 0 0.55rem 0.95rem;
+  border-color: transparent transparent transparent #fff;
+  margin-left: 0.15rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .video-play {
+    transition: transform 0.2s ease;
+  }
+
+  .video-embed:hover .video-play,
+  .video-embed:focus-visible .video-play {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+.story-video {
+  max-width: 42em;
+  margin: var(--space-3) 0 0;
+}
+
+.story-video figcaption {
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+  margin-top: 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.card-body .video-embed {
+  margin-top: var(--space-2);
+}
+
 .card-media--contain {
   background: #fff;
 }

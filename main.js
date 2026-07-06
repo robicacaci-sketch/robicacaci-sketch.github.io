@@ -60,6 +60,26 @@
     });
   }
 
+  // --- Click-to-play video facades: swap the poster for a YouTube iframe ---
+  document.querySelectorAll(".video-embed[data-video-id]").forEach(function (el) {
+    el.addEventListener("click", function (event) {
+      event.preventDefault();
+      var id = el.getAttribute("data-video-id");
+      var iframe = document.createElement("iframe");
+      iframe.src =
+        "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+      iframe.title = el.getAttribute("aria-label") || "Video";
+      iframe.setAttribute(
+        "allow",
+        "autoplay; encrypted-media; picture-in-picture"
+      );
+      iframe.setAttribute("allowfullscreen", "");
+      el.innerHTML = "";
+      el.appendChild(iframe);
+      el.removeAttribute("href");
+    });
+  });
+
   // --- Footer year ---
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
