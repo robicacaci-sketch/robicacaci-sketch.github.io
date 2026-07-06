@@ -60,6 +60,65 @@
     });
   }
 
+  // --- Journey line: draw the route once it scrolls into view ---
+  var journey = document.querySelector(".journey");
+  if (journey && !reduceMotion && "IntersectionObserver" in window) {
+    journey.classList.add("journey-anim");
+    var journeyObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            journey.classList.add("drawn");
+            journeyObserver.disconnect();
+          }
+        });
+      },
+      { threshold: 0.4 }
+    );
+    journeyObserver.observe(journey);
+  }
+
+  // --- Stats strip: count numbers up when they enter the viewport ---
+  var statValues = document.querySelectorAll(".stat-value[data-count-to]");
+  if (statValues.length && "IntersectionObserver" in window) {
+    var formatStat = function (value, el) {
+      var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+      return (
+        (el.getAttribute("data-prefix") || "") +
+        value.toFixed(decimals) +
+        (el.getAttribute("data-suffix") || "")
+      );
+    };
+    var statObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          statObserver.unobserve(el);
+          var target = parseFloat(el.getAttribute("data-count-to"));
+          if (reduceMotion) {
+            el.textContent = formatStat(target, el);
+            return;
+          }
+          var start = null;
+          var duration = 1300;
+          var step = function (timestamp) {
+            if (start === null) start = timestamp;
+            var progress = Math.min((timestamp - start) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = formatStat(target * eased, el);
+            if (progress < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+      },
+      { threshold: 0.6 }
+    );
+    statValues.forEach(function (el) {
+      statObserver.observe(el);
+    });
+  }
+
   // --- Click-to-play video facades: swap the poster for a YouTube iframe ---
   document.querySelectorAll(".video-embed[data-video-id]").forEach(function (el) {
     el.addEventListener("click", function (event) {

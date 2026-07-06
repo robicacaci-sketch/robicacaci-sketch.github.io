@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script src="main.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="main.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#story">Skip to content</a>
@@ -54,9 +54,31 @@
         <h2>Story</h2>
         <div class="story-body">
           <p>I grew up in Italy playing soccer — my whole life, up to semi-pro level by nineteen. I never chased going pro; what the game gave me was discipline. The scoreboard doesn't care how you feel — you show up and perform every day. That's the base of everything I do.</p>
-          <p>At the end of high school I wanted a bigger arena, and the American system — a serious education built around your sport — was exactly that. I started at Lake Tahoe Community College in Northern California, where I worked as a purchasing assistant, earned a scholarship awarded by the college president, and was featured in the school's student spotlight. From there I was recruited to William Paterson University — close to New York — and graduated summa cum laude in finance with a 3.9 GPA, interning along the way at Forte Capital Group, a full-service broker-dealer in Manhattan. For my honors thesis, I co-developed an art-startup business plan with fellow honors students — owning the financial statements end to end while having a hand in every side of the business.</p>
+          <p>At the end of high school I wanted a bigger arena, and the American system — a serious education built around your sport — was exactly that. I started at Lake Tahoe Community College in Northern California, where I worked as a purchasing assistant, earned a scholarship awarded by the college president, and was featured in the school's student spotlight. I also founded the college's chapter of the National Society of Leadership and Success and served as its president. From there I was recruited to William Paterson University — close to New York — and graduated summa cum laude in finance with a 3.9 GPA, interning along the way at Forte Capital Group, a full-service broker-dealer in Manhattan. For my honors thesis, I co-developed an art-startup business plan with fellow honors students — owning the financial statements end to end while having a hand in every side of the business.</p>
           <p>I don't just study markets — I work in them and build for them. For the last three years I've day-traded futures through prop-firm evaluations, earning funded accounts and payouts with a discretionary approach built on price action, volume, and volume profile. I served as vice president of the student investment club, co-created its finance podcast, won the NJ AI Hackathon, and I'm now building a CRM system for a landmark Italian bakery in New Jersey.</p>
         </div>
+        <figure class="journey" aria-label="The route: Torino, Italy to Lake Tahoe, California to Wayne, New Jersey to Manhattan">
+          <svg viewBox="0 0 700 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="journey-path" pathLength="1" d="M40 95 C 120 95, 175 55, 255 55 C 335 55, 390 90, 470 90 C 550 90, 600 45, 660 45" fill="none"/>
+            <g class="journey-stop journey-stop-1">
+              <circle cx="40" cy="95" r="5"/>
+              <text x="40" y="123" text-anchor="start"><tspan x="34">Torino, Italy</tspan><tspan class="journey-sub" x="34" dy="16">born &amp; raised</tspan></text>
+            </g>
+            <g class="journey-stop journey-stop-2">
+              <circle cx="255" cy="55" r="5"/>
+              <text x="255" y="27" text-anchor="middle"><tspan x="255" dy="-16" class="journey-sub">2022–24</tspan><tspan x="255" dy="16">Lake Tahoe, CA</tspan></text>
+            </g>
+            <g class="journey-stop journey-stop-3">
+              <circle cx="470" cy="90" r="5"/>
+              <text x="470" y="118" text-anchor="middle"><tspan x="470">Wayne, NJ</tspan><tspan class="journey-sub" x="470" dy="16">2024–26</tspan></text>
+            </g>
+            <g class="journey-stop journey-stop-4">
+              <circle class="journey-pulse" cx="660" cy="45" r="5"/>
+              <circle cx="660" cy="45" r="5"/>
+              <text x="660" y="17" text-anchor="end"><tspan x="666" dy="-16" class="journey-sub">now</tspan><tspan x="666" dy="16">Manhattan, NY</tspan></text>
+            </g>
+          </svg>
+        </figure>
         <div class="story-photos">
           <figure>
             <img src="assets/img/soccer-action.jpg" alt="Roberto in William Paterson's orange kit chasing the ball during a night match">
@@ -106,6 +128,31 @@
             <span class="credential-value">English · Italian · Spanish (intermediate)</span>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="By the numbers">
+      <div class="container stats-grid">
+        <div class="stat">
+          <span class="stat-value" data-count-to="3.9" data-decimals="1">3.9</span>
+          <span class="stat-label">GPA, summa cum laude</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" data-count-to="140" data-prefix="$" data-suffix="K">$140K</span>
+          <span class="stat-label">student portfolio led as VP</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">1st</span>
+          <span class="stat-label">of 12 teams, NJ AI Hackathon</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" data-count-to="3">3</span>
+          <span class="stat-label">years trading futures, funded</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" data-count-to="2.5" data-decimals="1">2.5</span>
+          <span class="stat-label">average risk-reward</span>
+        </div>
       </div>
     </section>
 
@@ -173,6 +220,16 @@
         </div>
       </div>
     </section>
+    <div class="tape" aria-hidden="true">
+      <div class="tape-track">
+        <span class="tape-group">
+          <span>SIE — FINRA</span><span>Bloomberg BFF/BMC</span><span>WSO Financial Modeling</span><span>Excel 365</span><span>PowerPoint 365</span><span>Bloomberg Terminal</span><span>TradingView</span><span>R</span><span>Claude Code</span><span>Cursor</span><span>English</span><span>Italiano</span><span>Español</span>
+        </span>
+        <span class="tape-group">
+          <span>SIE — FINRA</span><span>Bloomberg BFF/BMC</span><span>WSO Financial Modeling</span><span>Excel 365</span><span>PowerPoint 365</span><span>Bloomberg Terminal</span><span>TradingView</span><span>R</span><span>Claude Code</span><span>Cursor</span><span>English</span><span>Italiano</span><span>Español</span>
+        </span>
+      </div>
+    </div>
   </main>
 
   <footer class="contact" id="contact" aria-label="Contact">

@@ -627,3 +627,185 @@ footer.contact {
     transform: none;
   }
 }
+
+/* ============================================================
+   Interactive layer — hero entrance, journey, stats, tape
+   ============================================================ */
+
+/* Hero entrance sequence */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-eyebrow,
+  .hero h1,
+  .hero-lede,
+  .hero .cta-row {
+    animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+
+  .hero h1 { animation-delay: 0.12s; }
+  .hero-lede { animation-delay: 0.24s; }
+  .hero .cta-row { animation-delay: 0.38s; }
+}
+
+/* Journey line — Torino to Manhattan */
+.journey {
+  max-width: 42em;
+  margin: var(--space-4) 0 0;
+}
+
+.journey svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.journey-path {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.journey circle {
+  fill: var(--accent);
+}
+
+.journey text {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.journey .journey-sub {
+  font-size: 11px;
+  font-weight: 400;
+  fill: var(--ink-soft);
+}
+
+/* Initial hidden state only when JS opted in (.journey-anim), so the
+   figure stays fully visible without JS or with reduced motion */
+.journey-anim .journey-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.journey-anim .journey-stop {
+  opacity: 0;
+}
+
+.journey-anim.drawn .journey-path {
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+  stroke-dashoffset: 0;
+}
+
+.journey-anim.drawn .journey-stop {
+  transition: opacity 0.5s ease;
+  opacity: 1;
+}
+
+.journey-anim.drawn .journey-stop-1 { transition-delay: 0.05s; }
+.journey-anim.drawn .journey-stop-2 { transition-delay: 0.62s; }
+.journey-anim.drawn .journey-stop-3 { transition-delay: 1.2s; }
+.journey-anim.drawn .journey-stop-4 { transition-delay: 1.75s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey-anim.drawn .journey-pulse {
+    animation: journey-pulse 2.6s ease-out 2.4s infinite;
+    transform-origin: 660px 45px;
+  }
+}
+
+@keyframes journey-pulse {
+  0% { opacity: 0.6; transform: scale(1); }
+  70% { opacity: 0; transform: scale(3.2); }
+  100% { opacity: 0; transform: scale(3.2); }
+}
+
+/* Stats strip — by the numbers */
+.stats {
+  border-top: 1px solid var(--line);
+  background: var(--paper-raised);
+  padding-block: var(--space-4);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-3);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.stat-value {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 760px) {
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+}
+
+/* Skills tape — market-ticker strip */
+.tape {
+  background: var(--accent);
+  overflow: hidden;
+  padding: 0.85rem 0;
+}
+
+.tape-track {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.tape-group {
+  display: inline-flex;
+}
+
+.tape-group > span {
+  color: color-mix(in srgb, var(--accent-contrast) 92%, transparent);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.tape-group > span::after {
+  content: "·";
+  margin: 0 1.4rem;
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tape-track {
+    animation: tape-scroll 38s linear infinite;
+  }
+
+  .tape:hover .tape-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes tape-scroll {
+  to { transform: translateX(-50%); }
+}
