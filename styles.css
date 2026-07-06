@@ -474,6 +474,14 @@ footer.contact {
   background: var(--paper-raised);
 }
 
+.contact-pitch {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  max-width: 34em;
+  margin-bottom: var(--space-3);
+}
+
 .contact-lede {
   color: var(--ink-soft);
   max-width: 34em;
