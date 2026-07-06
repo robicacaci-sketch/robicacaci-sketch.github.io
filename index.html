@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="main.js?v=2" defer></script>
 </head>
 <body>
@@ -59,21 +59,35 @@
         </div>
         <div class="story-photos">
           <figure>
-            <img src="assets/img/soccer.jpg" alt="Roberto on the ball during a William Paterson soccer training session">
-            <figcaption>On the pitch at William Paterson</figcaption>
+            <img src="assets/img/soccer-action.jpg" alt="Roberto in William Paterson's orange kit chasing the ball during a night match">
+            <figcaption>Center midfield — WP Men's Soccer</figcaption>
           </figure>
           <figure>
             <img src="assets/img/graduation.jpg" alt="Roberto at graduation holding his diploma, wearing the student-athlete sash and an Italian-flag stole">
             <figcaption>Graduation day — summa cum laude</figcaption>
           </figure>
+          <figure>
+            <video controls preload="metadata" playsinline aria-label="My coach's speech about me at William Paterson">
+              <source src="assets/video/coach-speech.mp4" type="video/mp4">
+            </video>
+            <figcaption>My coach's send-off — in his words</figcaption>
+          </figure>
         </div>
-        <figure class="story-video">
-          <a class="video-embed" href="https://youtu.be/BQVMMdjWPRg" data-video-id="BQVMMdjWPRg" aria-label="Play video: Lake Tahoe Community College Student Spotlight on Roberto Cacaci">
-            <img src="https://i.ytimg.com/vi/BQVMMdjWPRg/hqdefault.jpg" alt="Preview frame of the LTCC Student Spotlight video" loading="lazy">
-            <span class="video-play" aria-hidden="true"></span>
-          </a>
-          <figcaption>Watch: Lake Tahoe Community College's Student Spotlight on me</figcaption>
-        </figure>
+        <div class="story-videos">
+          <figure>
+            <a class="video-embed" href="https://youtu.be/BQVMMdjWPRg" data-video-id="BQVMMdjWPRg" aria-label="Play video: Lake Tahoe Community College Student Spotlight on Roberto Cacaci">
+              <img src="https://i.ytimg.com/vi/BQVMMdjWPRg/hqdefault.jpg" alt="Preview frame of the LTCC Student Spotlight video" loading="lazy">
+              <span class="video-play" aria-hidden="true"></span>
+            </a>
+            <figcaption>LTCC's Student Spotlight on me</figcaption>
+          </figure>
+          <figure>
+            <video controls preload="metadata" playsinline aria-label="Closing presentation of the honors thesis defense">
+              <source src="assets/video/honors-thesis.mp4" type="video/mp4">
+            </video>
+            <figcaption>Closing our honors-thesis defense — the art-startup business plan</figcaption>
+          </figure>
+        </div>
         <ul class="credentials" aria-label="Credentials">
           <li>
             <span class="credential-label">Academics</span>
