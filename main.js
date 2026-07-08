@@ -139,6 +139,71 @@
     });
   });
 
+  // --- Generative hero background: slow-drifting contour lines ---
+  var heroCanvas = document.querySelector(".hero-canvas");
+  if (heroCanvas && heroCanvas.getContext) {
+    var ctx = heroCanvas.getContext("2d");
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0;
+    var H = 0;
+    var t = 0;
+    var rafId = null;
+
+    var sizeCanvas = function () {
+      W = heroCanvas.offsetWidth;
+      H = heroCanvas.offsetHeight;
+      heroCanvas.width = W * dpr;
+      heroCanvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    var drawFrame = function () {
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 1;
+      for (var i = 0; i < 5; i++) {
+        var base = H * (0.25 + i * 0.15);
+        ctx.beginPath();
+        ctx.strokeStyle = "rgba(27, 42, 74, " + (0.1 - i * 0.012) + ")";
+        for (var x = 0; x <= W; x += 8) {
+          var y =
+            base +
+            Math.sin(x * 0.006 + t * 0.35 + i * 1.7) * 14 +
+            Math.sin(x * 0.0017 + t * 0.18 + i * 0.9) * 26;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    };
+
+    var tick = function () {
+      t += 0.016;
+      drawFrame();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    sizeCanvas();
+    window.addEventListener("resize", function () {
+      sizeCanvas();
+      if (reduceMotion) drawFrame();
+    });
+
+    if (reduceMotion) {
+      // One static frame — texture without motion
+      drawFrame();
+    } else {
+      rafId = requestAnimationFrame(tick);
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!rafId) {
+          rafId = requestAnimationFrame(tick);
+        }
+      });
+    }
+  }
+
   // --- Footer year ---
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
