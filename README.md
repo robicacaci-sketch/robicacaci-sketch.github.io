@@ -1,4 +1,4 @@
-# robicacaci.github.io
+# robicacaci-sketch.github.io
 
 Personal portfolio site for Roberto Cacaci. Plain HTML + CSS + a little JS — no build step. Edit the files, refresh the browser.
 
@@ -15,4 +15,4 @@ Design tokens live at the top of `styles.css`:
 
 ## Publishing
 
-Pushed to `main` on `github.com/robicacaci/robicacaci.github.io`; GitHub Pages serves it at https://robicacaci.github.io. The `docs/` folder (planning notes) is gitignored on purpose — never commit or push it.
+Pushed to `main` on `github.com/robicacaci/robicacaci-sketch.github.io`; GitHub Pages serves it at https://robicacaci-sketch.github.io. The `docs/` folder (planning notes) is gitignored on purpose — never commit or push it.
