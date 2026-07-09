@@ -18,8 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script src="main.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="https://cdn.jsdelivr.net/npm/motion@11/dist/motion.js" defer></script>
+  <script src="main.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#story">Skip to content</a>
@@ -36,7 +37,7 @@
   </header>
 
   <main id="top">
-    <section class="hero" id="hero" aria-label="Introduction">
+    <section class="hero hero--ink" id="hero" aria-label="Introduction">
       <canvas class="hero-canvas" aria-hidden="true"></canvas>
       <div class="container">
         <p class="hero-eyebrow">New York · Markets &amp; AI</p>
@@ -96,6 +97,13 @@
             <figcaption>My coach's send-off — in his words</figcaption>
           </figure>
         </div>
+        <!-- SLOT: coach pull-quote. Uncomment and paste the coach's exact line
+             (Roberto types it — never invent the quote).
+        <blockquote class="pull-quote">
+          <p>“THE COACH'S LINE GOES HERE.”</p>
+          <cite>— Head Coach, WP Men's Soccer</cite>
+        </blockquote>
+        -->
         <div class="story-videos">
           <figure>
             <a class="video-embed" href="https://youtu.be/BQVMMdjWPRg" data-video-id="BQVMMdjWPRg" aria-label="Play video: Lake Tahoe Community College Student Spotlight on Roberto Cacaci">
@@ -210,6 +218,10 @@
                 <div class="card-segment">
                   <h5 class="segment-title">AI Hackathon — 1st Place</h5>
                   <p>Won the NJ AI Hackathon against 12 teams with Pathfinder — an intake assistant built for a Passaic County nonprofit that helps caseworkers guide homeless individuals through the exact documentation they need to qualify for housing.</p>
+                  <!-- SLOT: Pathfinder product screenshot. Drop the file in assets/img/
+                       and uncomment.
+                  <img class="segment-shot" src="assets/img/pathfinder-screenshot.png" alt="Pathfinder intake assistant interface" loading="lazy">
+                  -->
                 </div>
                 <div class="card-segment">
                   <h5 class="segment-title">CRM for an Italian bakery in New Jersey</h5>
@@ -219,6 +231,42 @@
             </article>
           </div>
         </div>
+      </div>
+    </section>
+    <section class="currently" aria-label="Currently">
+      <div class="container">
+        <h2>Currently</h2>
+        <ol class="currently-list">
+          <li class="currently-item">
+            <span class="currently-index">01</span>
+            <div class="currently-body">
+              <h3 class="currently-title">Building</h3>
+              <p>A CRM system for a landmark Italian bakery in New Jersey — vendor price changes, margins, fair pricing. In active development.</p>
+              <!-- SLOT: bakery-CRM sneak peek (once the client approves visuals).
+                   Drop the file in assets/img/ and uncomment.
+              <img class="currently-shot" src="assets/img/bakery-crm-peek.png" alt="Sneak peek of the bakery CRM dashboard" loading="lazy">
+              -->
+            </div>
+          </li>
+          <li class="currently-item">
+            <span class="currently-index">02</span>
+            <div class="currently-body">
+              <h3 class="currently-title">Trading</h3>
+              <p>Funded futures accounts, traded daily — discretionary price action, volume, and volume profile.</p>
+              <!-- SLOT: trading chart / setup photo (no account numbers or balances).
+                   Drop the file in assets/img/ and uncomment.
+              <img class="currently-shot" src="assets/img/trading-setup.jpg" alt="Roberto's futures trading setup" loading="lazy">
+              -->
+            </div>
+          </li>
+          <li class="currently-item">
+            <span class="currently-index">03</span>
+            <div class="currently-body">
+              <h3 class="currently-title">Open to</h3>
+              <p>Corporate roles across finance and AI in the U.S. — bringing the education, the tools, and the athlete's mentality.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
     <div class="tape" aria-hidden="true">

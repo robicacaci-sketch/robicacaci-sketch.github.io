@@ -139,6 +139,33 @@
     });
   });
 
+  // --- Hero entrance: Motion spring stagger (visible-by-default without it) ---
+  if (window.Motion && !reduceMotion) {
+    var heroSeq = [".hero-eyebrow", ".hero h1", ".hero-lede", ".hero .cta-row"];
+    heroSeq.forEach(function (sel, i) {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      window.Motion.animate(
+        el,
+        { opacity: [0, 1], transform: ["translateY(28px)", "translateY(0px)"] },
+        { duration: 0.9, delay: 0.1 + i * 0.13, easing: [0.22, 1, 0.36, 1] }
+      );
+    });
+  }
+
+  // --- Scroll progress hairline (JS-created so no-JS pages never see it) ---
+  var progress = document.createElement("div");
+  progress.className = "scroll-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.appendChild(progress);
+  var updateProgress = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform =
+      "scaleX(" + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ")";
+  };
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
   // --- Generative hero background: slow-drifting contour lines ---
   var heroCanvas = document.querySelector(".hero-canvas");
   if (heroCanvas && heroCanvas.getContext) {
@@ -157,18 +184,37 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
+    // Pointer influence: contours swell gently under the cursor
+    var px = -9999;
+    var pxTarget = -9999;
+    var pStrength = 0;
+    var pStrengthTarget = 0;
+    heroCanvas.parentElement.addEventListener("pointermove", function (e) {
+      var rect = heroCanvas.getBoundingClientRect();
+      pxTarget = e.clientX - rect.left;
+      pStrengthTarget = 1;
+    });
+    heroCanvas.parentElement.addEventListener("pointerleave", function () {
+      pStrengthTarget = 0;
+    });
+
     var drawFrame = function () {
       ctx.clearRect(0, 0, W, H);
-      ctx.lineWidth = 1;
-      for (var i = 0; i < 5; i++) {
-        var base = H * (0.25 + i * 0.15);
+      px += (pxTarget - px) * 0.08;
+      pStrength += (pStrengthTarget - pStrength) * 0.05;
+      ctx.lineWidth = 1.5;
+      for (var i = 0; i < 7; i++) {
+        var base = H * (0.18 + i * 0.12);
         ctx.beginPath();
-        ctx.strokeStyle = "rgba(27, 42, 74, " + (0.1 - i * 0.012) + ")";
-        for (var x = 0; x <= W; x += 8) {
+        ctx.strokeStyle = "rgba(250, 250, 250, " + (0.22 - i * 0.024) + ")";
+        for (var x = 0; x <= W; x += 7) {
+          var d = (x - px) / 260;
+          var swell = Math.exp(-d * d) * 34 * pStrength;
           var y =
             base +
             Math.sin(x * 0.006 + t * 0.35 + i * 1.7) * 14 +
-            Math.sin(x * 0.0017 + t * 0.18 + i * 0.9) * 26;
+            Math.sin(x * 0.0017 + t * 0.18 + i * 0.9) * 26 -
+            swell;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }

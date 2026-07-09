@@ -210,6 +210,59 @@ footer.contact {
   z-index: 1;
 }
 
+/* Ink hero — the one dramatic move on the page */
+.hero--ink {
+  background: linear-gradient(180deg, #16223c 0%, var(--accent) 100%);
+  padding-block: calc(var(--space-6) + 1.5rem) var(--space-6);
+}
+
+.hero--ink h1 {
+  color: var(--paper);
+  font-size: clamp(2.75rem, 6.5vw, 4.25rem);
+}
+
+.hero--ink .hero-eyebrow {
+  color: color-mix(in srgb, var(--paper) 62%, transparent);
+}
+
+.hero--ink .hero-lede {
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+}
+
+.hero--ink .btn-primary {
+  background: var(--paper);
+  color: var(--accent);
+  border-color: var(--paper);
+}
+
+.hero--ink .btn-primary:hover {
+  background: #ffffff;
+}
+
+.hero--ink .btn-secondary {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--paper) 35%, transparent);
+  color: color-mix(in srgb, var(--paper) 85%, transparent);
+}
+
+.hero--ink .cta-link {
+  color: var(--paper);
+}
+
+/* Scroll progress hairline */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+}
+
 .hero-eyebrow {
   font-size: var(--text-xs);
   font-weight: 600;
@@ -405,6 +458,27 @@ footer.contact {
   border-radius: 6px;
   overflow: hidden;
   margin-bottom: var(--space-3);
+}
+
+/* Hover lift — desktop pointers only, motion-safe */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 34px rgba(20, 20, 20, 0.09);
+  }
+
+  .card-media img {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card:hover .card-media img {
+    transform: scale(1.03);
+  }
 }
 
 .card-media {
@@ -636,24 +710,8 @@ footer.contact {
    Interactive layer — hero entrance, journey, stats, tape
    ============================================================ */
 
-/* Hero entrance sequence */
-@keyframes rise-in {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-eyebrow,
-  .hero h1,
-  .hero-lede,
-  .hero .cta-row {
-    animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-  }
-
-  .hero h1 { animation-delay: 0.12s; }
-  .hero-lede { animation-delay: 0.24s; }
-  .hero .cta-row { animation-delay: 0.38s; }
-}
+/* Hero entrance is driven by Motion (main.js) — elements stay visible
+   without JS or when the CDN is blocked */
 
 /* Journey line — Torino to Manhattan */
 .journey {
@@ -769,6 +827,87 @@ footer.contact {
   .stats-grid {
     grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   }
+}
+
+/* Pull quote — big Fraunces italic (coach's line) */
+.pull-quote {
+  margin: var(--space-4) 0 0;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--accent);
+  max-width: 42em;
+}
+
+.pull-quote p {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-xl);
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: var(--space-1);
+}
+
+.pull-quote cite {
+  font-style: normal;
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Media slots inside cards and Currently items */
+.segment-shot,
+.currently-shot {
+  margin-top: var(--space-2);
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  display: block;
+}
+
+/* Currently — editorial numbered strip */
+.currently {
+  border-top: 1px solid var(--line);
+}
+
+.currently-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .currently-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+.currently-item {
+  display: flex;
+  gap: var(--space-2);
+  border-top: 2px solid var(--accent);
+  padding-top: var(--space-2);
+}
+
+.currently-index {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 2;
+}
+
+.currently-title {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-1);
+}
+
+.currently-body p {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  margin-bottom: 0;
 }
 
 /* Skills tape — market-ticker strip */
