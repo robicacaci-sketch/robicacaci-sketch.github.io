@@ -82,6 +82,11 @@ p {
   margin: 0 0 var(--space-2);
 }
 
+a,
+button {
+  touch-action: manipulation;
+}
+
 a {
   color: var(--accent);
   text-decoration: none;
@@ -173,7 +178,8 @@ footer.contact {
   color: var(--ink-soft);
   font-size: var(--text-sm);
   font-weight: 500;
-  padding-block: 0.35rem;
+  /* ≥44px touch target inside the 64px nav */
+  padding: 0.8rem 0.25rem;
   border-bottom: 2px solid transparent;
 }
 
