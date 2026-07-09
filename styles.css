@@ -890,11 +890,11 @@ footer.contact {
    fair value, margin bars re-balance underneath. Deliberately
    vague: concept, not product.
    ============================================================ */
-.crm-viz {
+.iso-viz {
   margin-top: var(--space-2);
 }
 
-.crm-scene {
+.iso-scene {
   height: 230px;
   display: grid;
   place-items: center;
@@ -902,7 +902,7 @@ footer.contact {
   overflow: hidden;
 }
 
-.crm-stack {
+.iso-stack {
   position: relative;
   width: 210px;
   height: 140px;
@@ -910,14 +910,14 @@ footer.contact {
   transform: rotateX(56deg) rotateZ(-42deg);
 }
 
-.crm-plane {
+.iso-plane {
   position: absolute;
   inset: 0;
   border-radius: 8px;
   transform-style: preserve-3d;
 }
 
-.crm-plane--costs {
+.iso-plane--costs {
   transform: translateZ(66px);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -927,13 +927,13 @@ footer.contact {
   border: 1px solid var(--line);
 }
 
-.crm-chip {
+.iso-chip {
   border-radius: 4px;
   background: var(--accent);
   opacity: 0.3;
 }
 
-.crm-plane--value {
+.iso-plane--value {
   transform: translateZ(33px);
   border: 2px solid var(--accent);
   opacity: 0.75;
@@ -947,7 +947,7 @@ footer.contact {
   background-size: 250% 100%;
 }
 
-.crm-plane--margins {
+.iso-plane--margins {
   transform: translateZ(0);
   background: var(--paper-raised);
   border: 1px solid var(--line);
@@ -957,7 +957,7 @@ footer.contact {
   padding: 12px;
 }
 
-.crm-bar {
+.iso-bar {
   flex: 1;
   border-radius: 3px 3px 0 0;
   background: linear-gradient(
@@ -969,13 +969,13 @@ footer.contact {
 }
 
 /* Static staggered heights — the reduced-motion / no-animation state */
-.crm-bar:nth-child(1) { height: 55%; }
-.crm-bar:nth-child(2) { height: 78%; }
-.crm-bar:nth-child(3) { height: 42%; }
-.crm-bar:nth-child(4) { height: 66%; }
-.crm-bar:nth-child(5) { height: 88%; }
+.iso-bar:nth-child(1) { height: 55%; }
+.iso-bar:nth-child(2) { height: 78%; }
+.iso-bar:nth-child(3) { height: 42%; }
+.iso-bar:nth-child(4) { height: 66%; }
+.iso-bar:nth-child(5) { height: 88%; }
 
-.crm-viz-caption {
+.iso-viz-caption {
   text-align: center;
   font-size: var(--text-xs);
   letter-spacing: 0.1em;
@@ -985,52 +985,175 @@ footer.contact {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .crm-stack {
-    animation: crm-bob 8s ease-in-out infinite;
+  .iso-stack {
+    animation: iso-bob 8s ease-in-out infinite;
   }
 
-  .crm-chip {
-    animation: crm-price 3.4s ease-in-out infinite;
+  .iso-chip {
+    animation: iso-price 3.4s ease-in-out infinite;
   }
 
-  .crm-chip:nth-child(2) { animation-delay: 0.6s; animation-duration: 2.8s; }
-  .crm-chip:nth-child(3) { animation-delay: 1.4s; animation-duration: 3.9s; }
-  .crm-chip:nth-child(4) { animation-delay: 0.9s; animation-duration: 3.1s; }
-  .crm-chip:nth-child(5) { animation-delay: 2s; animation-duration: 2.6s; }
-  .crm-chip:nth-child(6) { animation-delay: 0.3s; animation-duration: 4.2s; }
+  .iso-chip:nth-child(2) { animation-delay: 0.6s; animation-duration: 2.8s; }
+  .iso-chip:nth-child(3) { animation-delay: 1.4s; animation-duration: 3.9s; }
+  .iso-chip:nth-child(4) { animation-delay: 0.9s; animation-duration: 3.1s; }
+  .iso-chip:nth-child(5) { animation-delay: 2s; animation-duration: 2.6s; }
+  .iso-chip:nth-child(6) { animation-delay: 0.3s; animation-duration: 4.2s; }
 
-  .crm-plane--value {
-    animation: crm-scan 4.5s ease-in-out infinite;
+  .iso-plane--value {
+    animation: iso-scan 4.5s ease-in-out infinite;
   }
 
-  .crm-bar {
-    animation: crm-margin 4s ease-in-out infinite;
+  .iso-bar {
+    animation: iso-margin 4s ease-in-out infinite;
   }
 
-  .crm-bar:nth-child(2) { animation-delay: 0.7s; animation-duration: 3.4s; }
-  .crm-bar:nth-child(3) { animation-delay: 1.5s; animation-duration: 4.6s; }
-  .crm-bar:nth-child(4) { animation-delay: 0.4s; animation-duration: 3.8s; }
-  .crm-bar:nth-child(5) { animation-delay: 2.1s; animation-duration: 3.2s; }
+  .iso-bar:nth-child(2) { animation-delay: 0.7s; animation-duration: 3.4s; }
+  .iso-bar:nth-child(3) { animation-delay: 1.5s; animation-duration: 4.6s; }
+  .iso-bar:nth-child(4) { animation-delay: 0.4s; animation-duration: 3.8s; }
+  .iso-bar:nth-child(5) { animation-delay: 2.1s; animation-duration: 3.2s; }
 }
 
-@keyframes crm-bob {
+@keyframes iso-bob {
   0%, 100% { transform: rotateX(56deg) rotateZ(-42deg); }
   50% { transform: rotateX(51deg) rotateZ(-37deg); }
 }
 
-@keyframes crm-price {
+@keyframes iso-price {
   0%, 100% { opacity: 0.16; transform: translateZ(0); }
   50% { opacity: 0.75; transform: translateZ(12px); }
 }
 
-@keyframes crm-scan {
+@keyframes iso-scan {
   0%, 100% { background-position: 120% 0; }
   50% { background-position: -20% 0; }
 }
 
-@keyframes crm-margin {
+@keyframes iso-margin {
   0%, 100% { transform: scaleY(0.55); }
   50% { transform: scaleY(1); }
+}
+
+/* Variant planes — Trading: market ticks → analysis → compounding steps */
+.iso-plane--ticks {
+  transform: translateZ(66px);
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px;
+  background: color-mix(in srgb, var(--accent) 5%, var(--paper-raised));
+  border: 1px solid var(--line);
+}
+
+.iso-tick {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.5;
+  transform-origin: bottom;
+}
+
+.iso-tick:nth-child(odd) { height: 62%; }
+.iso-tick:nth-child(even) { height: 40%; }
+.iso-tick:nth-child(3) { height: 78%; }
+.iso-tick:nth-child(6) { height: 52%; }
+
+.iso-plane--steps {
+  transform: translateZ(0);
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  padding: 12px;
+}
+
+.iso-step {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 55%, white),
+    var(--accent)
+  );
+  transform-origin: bottom;
+}
+
+.iso-step:nth-child(1) { height: 30%; }
+.iso-step:nth-child(2) { height: 45%; }
+.iso-step:nth-child(3) { height: 60%; }
+.iso-step:nth-child(4) { height: 74%; }
+.iso-step:nth-child(5) { height: 88%; }
+
+/* Variant planes — Open to: skills converge → a seat lights up */
+.iso-plane--skills {
+  transform: translateZ(66px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: color-mix(in srgb, var(--accent) 5%, var(--paper-raised));
+  border: 1px solid var(--line);
+}
+
+.iso-chip--wide {
+  flex: 1;
+  width: 100%;
+}
+
+.iso-plane--seats {
+  transform: translateZ(0);
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+
+.iso-cell {
+  border-radius: 3px;
+  background: var(--accent);
+  opacity: 0.1;
+}
+
+.iso-cell--active {
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .iso-tick { animation: iso-tickmove 2.3s ease-in-out infinite; }
+  .iso-tick:nth-child(2) { animation-delay: 0.4s; animation-duration: 1.9s; }
+  .iso-tick:nth-child(3) { animation-delay: 0.9s; animation-duration: 2.7s; }
+  .iso-tick:nth-child(4) { animation-delay: 0.2s; animation-duration: 2.1s; }
+  .iso-tick:nth-child(5) { animation-delay: 1.2s; animation-duration: 2.5s; }
+  .iso-tick:nth-child(6) { animation-delay: 0.6s; animation-duration: 1.8s; }
+  .iso-tick:nth-child(7) { animation-delay: 1.5s; animation-duration: 2.4s; }
+
+  .iso-step { animation: iso-climb 3.6s ease-in-out infinite; }
+  .iso-step:nth-child(2) { animation-delay: 0.25s; }
+  .iso-step:nth-child(3) { animation-delay: 0.5s; }
+  .iso-step:nth-child(4) { animation-delay: 0.75s; }
+  .iso-step:nth-child(5) { animation-delay: 1s; }
+
+  .iso-chip--wide:nth-child(2) { animation-delay: 1.1s; }
+  .iso-chip--wide:nth-child(3) { animation-delay: 2.2s; }
+
+  .iso-cell--active { animation: iso-seat 2.8s ease-in-out infinite; }
+}
+
+@keyframes iso-tickmove {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes iso-climb {
+  0%, 100% { transform: scaleY(0.82); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes iso-seat {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.95; }
 }
 
 /* Currently — editorial numbered strip */
